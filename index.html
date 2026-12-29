@@ -36,13 +36,15 @@ header .logo{height:38px;width:38px;margin-right:auto}
 .ib{width:44px;height:44px;display:grid;place-items:center}
 .ib svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:bevel}
 .ib:disabled{opacity:.25}
-.new{white-space:nowrap;height:36px;padding:0 14px;background:var(--k);color:var(--p);font-size:14px;margin-left:6px;position:relative;
+.new{white-space:nowrap;height:40px;padding:0 14px;background:var(--k);color:var(--p);font-size:14px;margin-left:6px;position:relative;
 clip-path:polygon(6px 0,calc(100% - 7px) 1px,100% 7px,calc(100% - 1px) calc(100% - 7px),calc(100% - 8px) 100%,6px calc(100% - 1px),0 calc(100% - 7px),1px 6px)}
 
 .team{flex:none;padding:0 14px;--c:var(--red)}
 .team.b{--c:var(--blue)}
 .row{display:flex;align-items:center;gap:4px}
-.name{flex:1;min-width:0;text-align:left;font-size:21px;height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+.row .pm:last-child{margin-right:-13px}
+.name{flex:1;min-width:0;text-align:left;font-size:21px;height:44px;line-height:1.05;overflow:hidden;overflow-wrap:anywhere;text-transform:uppercase}
+.name.long{font-size:17px}
 .score{min-width:52px;height:42px;padding:0 8px;background:var(--c);display:grid;place-items:center;font-size:28px;line-height:1;font-variant-numeric:tabular-nums;
 clip-path:polygon(14% 4%,50% 0,87% 5%,100% 30%,98% 72%,84% 97%,48% 100%,13% 95%,0 68%,2% 28%)}
 .pm{width:44px;height:44px;font-size:32px;line-height:1;color:var(--k)}
@@ -53,17 +55,18 @@ clip-path:polygon(14% 4%,50% 0,87% 5%,100% 30%,98% 72%,84% 97%,48% 100%,13% 95%,
 .foot.pop{animation:pop .45s var(--out) backwards}
 @keyframes pop{0%{transform:scale(.6)}55%{transform:scale(1.25)}}
 
-.stage{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center}
+.stage{overflow-x:clip;flex:1;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center}
 .status{flex:none;height:28px;display:flex;align-items:center;font-size:14px;color:var(--mute);text-transform:uppercase;text-align:center;max-width:100%;white-space:nowrap}
 .status.hot{color:var(--k)}
 .status.hot span{background:var(--s,var(--green));padding:3px 12px;overflow:hidden;text-overflow:ellipsis;max-width:94vw}
 .box{flex:1;min-height:0;width:100%;position:relative;container-type:size}
-.wheelwrap{position:absolute;inset:0;margin:auto;width:min(100cqw - 8px,100cqh - 16px);height:min(100cqw - 8px,100cqh - 16px);top:14px}
+.wheelwrap{position:absolute;inset:0;margin:auto;width:min(100cqw - 8px,100cqh - 22px);height:min(100cqw - 8px,100cqh - 22px);top:20px}
 .wheel{width:100%;height:100%;display:block;will-change:transform;touch-action:none;cursor:grab;border-radius:50%}
-.wheel text{font-size:28px;fill:currentColor;letter-spacing:.02em;word-spacing:.12em}
+.wheel text.two{font-size:23px!important}
+.wheel text{font-size:31px;fill:currentColor;letter-spacing:.02em;word-spacing:.12em}
 .wheel .sl{transition:opacity .25s}
 .wheel.landed .sl:not(.hit){opacity:.22}
-.ptr{position:absolute;left:50%;top:-5%;width:8%;margin-left:-4%;transform-origin:50% 18%;pointer-events:none;z-index:2}
+.ptr{position:absolute;left:50%;top:-7%;width:6.6%;margin-left:-3.3%;transform-origin:50% 18%;pointer-events:none;z-index:2}
 .hub{position:absolute;inset:0;margin:auto;width:22%;height:22%;font-size:min(6cqw,6cqh);color:var(--k);z-index:2}
 .hub svg{position:absolute;inset:0;width:100%;height:100%}
 .hub b{position:relative}
@@ -82,7 +85,8 @@ transition:transform .32s var(--out),opacity .2s}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .big{min-height:58px;padding:7px 8px;font-size:18px;line-height:1.05;text-transform:uppercase;background:var(--c,var(--k));overflow:hidden;
 clip-path:polygon(8px 1px,55% 0,calc(100% - 9px) 2px,100% 10px,calc(100% - 1px) calc(100% - 9px),calc(100% - 10px) 100%,42% calc(100% - 1px),8px calc(100% - 1px),0 calc(100% - 10px),1px 9px)}
-.big span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big span{display:block;overflow-wrap:anywhere}
+.big.long{font-size:15px}
 .big small{font-size:14px;display:block;margin-top:3px}
 .big.k{color:var(--p);background:var(--k);width:100%}
 .ghost{min-height:44px;padding:0 20px;font-size:15px;color:var(--mute)}
@@ -110,6 +114,9 @@ clip-path:polygon(14px 2px,46% 0,calc(100% - 16px) 3px,100% 18px,calc(100% - 2px
 .chk :checked+i{background:var(--k);box-shadow:inset 0 0 0 3px #fff}
 .warn{font-size:15px;margin-bottom:10px;line-height:1.3}
 .center{text-align:center}
+.sheet.fix{display:flex;flex-direction:column;overflow:hidden;padding-bottom:6px}
+.fix h1{margin-bottom:4px}
+.fix dl{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:22px;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
 dl{line-height:1.3;font-size:16px}
 dt{font-size:17px;margin-top:12px;display:flex;align-items:center;gap:8px}
 dt svg{width:26px;height:26px;padding:3px;background:var(--bg);color:var(--fg);flex:none}
@@ -128,6 +135,8 @@ dd{margin:2px 0 0;color:#47434b}
 @keyframes step{from{opacity:0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 [hidden]:not(.card):not(.win){display:none!important}
+@media (min-height:701px){header{height:58px;padding-top:8px}.team.a .track{margin-top:4px}.team.b .track{margin-bottom:4px}}
+@media (max-height:640px){.sheet{padding:14px 20px 6px}.sheet h1{font-size:28px;margin-bottom:10px}.fld{margin-bottom:10px}.seg label{padding:7px 4px}.warn{margin-bottom:6px}}
 @media (max-height:700px){header{height:44px}.track{max-height:56px}.status{height:24px}.name,.pm{height:40px}.top{min-height:84px}.top svg{width:66px;height:66px}.note{margin-top:7px}.q{margin:6px 0 4px}}
 @media (prefers-reduced-motion:reduce){.foot.pop,dialog[open],.win .walk path{animation:none}.win,.card,button{transition:none}}
 </style>
@@ -172,7 +181,7 @@ dd{margin:2px 0 0;color:#47434b}
   <div class="center"><button class="ghost" type="button" id="cancel">CANCEL</button></div>
 </form></dialog>
 
-<dialog id="rules" aria-labelledby="rh"><div class="sheet"><h1 id="rh">HOW TO PLAY</h1>
+<dialog id="rules" aria-labelledby="rh"><div class="sheet fix"><h1 id="rh">HOW TO PLAY</h1>
   <dl id="rl"></dl><div class="center"><button class="ghost" id="rc">CLOSE</button></div></div></dialog>
 
 <div class="win" id="win" hidden><svg class="walk" id="walk" aria-hidden="true"></svg><h1>WIN!</h1><div class="who"></div><div class="sc"></div><button class="big k" id="again">NEW GAME</button><button class="ghost" id="wundo">UNDO LAST POINT</button></div>
@@ -227,20 +236,20 @@ const xy=(r,d)=>{const a=(d-90)*Math.PI/180;return (r*Math.cos(a)).toFixed(1)+',
 const quad=(r1,r2,i,f,x='')=>pg([xy(r2,(i-.5)*A),xy(r2,(i+.5)*A),xy(r1,(i+.5)*A),xy(r1,(i-.5)*A)].join(' '),f,x);
 function drawWheel(){
   const rim=(r,f)=>pg(Array.from({length:N},(_,i)=>xy(r,(i-.5)*A)).join(' '),f);
-  let h=rim(497,'#1b1a1d')+rim(484,'#f1eef0')+rim(386,'#1b1a1d')+rim(376,'#f1eef0'),k=true;
+  let h=rim(497,'#1b1a1d')+rim(484,'#f1eef0')+rim(398,'#1b1a1d')+rim(388,'#f1eef0'),k=true;
   S.forEach((s,i)=>{
     const c=TINT[s.t]; if(i&&TINT[S[i-1].t])k=false;
-    const dark=c?false:k, wf=c||(dark?'#1b1a1d':'#f1eef0'), tx=s.t==='feet'?'#1b1a1d':(c||dark)?'#fff':'#1b1a1d';
+    const dark=c?false:k, wf=c||(dark?'#1b1a1d':'#f1eef0'), tx=dark?'#fff':'#1b1a1d';
     if(!c)k=!k;
     const cf=c||(s.t==='pot'?'#1b1a1d':'#f1eef0');
-    h+=`<g class="sl" data-i="${i}">${quad(388,484,i,cf,'stroke="#1b1a1d" stroke-width="10"')}${quad(98,374,i,wf)}
-    <g transform="rotate(${i*A}) translate(-33 -470) scale(.66)" style="color:${c?'#fff':'#1b1a1d'};--h:${c||'#f1eef0'}">${I[s.i]}</g>
-    <text transform="rotate(${i*A}) translate(0 -360) rotate(-90)" text-anchor="end" dy=".34em" style="color:${tx}">${s.n.toUpperCase()}</text></g>`;
+    h+=`<g class="sl" data-i="${i}">${quad(400,484,i,cf,'stroke="#1b1a1d" stroke-width="10"')}${quad(98,386,i,wf)}
+    <g transform="rotate(${i*A}) translate(-31 -473) scale(.62)" style="color:${c?'#fff':'#1b1a1d'};--h:${c||'#f1eef0'}">${I[s.i]}</g>
+    <text transform="rotate(${i*A}) translate(0 -373) rotate(-90)" text-anchor="end" ${s.t==='pot'?'class="two"':'dy=".34em"'} style="color:${tx}">${s.t==='pot'?`<tspan x="0" y="-3">POT LUCK</tspan><tspan x="0" y="19">${s.n.slice(9).toUpperCase()}</tspan>`:s.n.toUpperCase()}</text></g>`;
   });
   $('wheel').innerHTML=h;
   $('hubp').setAttribute('d','M'+ng(50,50,47,14).replaceAll(' ','L')+'Z');
 }
-function fitText(){document.querySelectorAll('.wheel text').forEach(t=>{t.style.fontSize='';const l=t.getComputedTextLength();if(l>226)t.style.fontSize=28*226/l+'px'})}
+function fitText(){document.querySelectorAll('.wheel text:not(.two)').forEach(t=>{t.style.fontSize='';const l=t.getComputedTextLength();if(l>238)t.style.fontSize=31*238/l+'px'})}
 
 /* ---------- state, saved on this phone after every change ---------- */
 const KEY='sock-game-v1';
@@ -266,19 +275,19 @@ function buildTeam(t){
   t?s.append(svg,row):s.append(row,svg);
 }
 function drawTrack(t){
-  const svg=$('t'+t).querySelector('svg'),n=G.target,W=362,H=70,x0=45,x1=W-60,st=(x1-x0)/n,sz=n>5?.36:.5,sg=t?-1:1;
+  const svg=$('t'+t).querySelector('svg'),n=G.target,H=70,W=Math.max(362,Math.round(H*svg.clientWidth/(innerHeight>700?78:56))),sz=n>5?.33:.46,x0=55+50*sz,x1=W-56-50*sz,gap=n>5?14.5:11,sg=t?-1:1;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const bow=x=>{const u=(x-W/2)/(W/2);return H/2+sg*(u*u*9-4)};
-  let h=`<g transform="translate(21 ${bow(21)})">${pg(ng(0,0,20,11),'var(--c)','stroke="#1b1a1d" stroke-width="3.5"')}<text text-anchor="middle" y="4" font-size="10.5">START</text></g>`;
-  for(let i=0;i<n;i++){const x=x0+st*(i+.5),up=i%2?-1:1,rot=sg*(x-W/2)/(W/2)*13;
-    h+=`<g transform="translate(${x} ${bow(x)+up*12}) rotate(${rot}) scale(${sz} ${sz*up}) translate(-50 -29)"><path class="foot" d="${FOOT}"/></g>`}
-  h+=`<text x="${W-1}" y="${bow(W-22)+8}" text-anchor="end" font-size="22">WIN!</text>`;
+  let h=`<g transform="translate(25 ${bow(25)})">${pg(ng(0,0,23,11),'var(--c)','stroke="#1b1a1d" stroke-width="3.5"')}<text text-anchor="middle" y="4" font-size="10.5">START</text></g>`;
+  for(let i=0;i<n;i++){const x=x0+(x1-x0)*i/(n-1),up=i%2?-1:1,rot=sg*(x-W/2)/(W/2)*13;
+    h+=`<g transform="translate(${x} ${bow(x)+up*gap}) rotate(${rot}) scale(${sz} ${sz*up}) translate(-50 -29)"><path class="foot" d="${FOOT}"/></g>`}
+  h+=`<text x="${W-1}" y="${bow(W-22)+7}" text-anchor="end" font-size="20">WIN!</text>`;
   svg.innerHTML=h;shown[t]=null;
 }
 function render(){
   [0,1].forEach(t=>{
     const s=$('t'+t),[m,p]=s.querySelectorAll('.pm'),v=G.score[t],nm=G.names[t];
-    s.querySelector('.name').textContent=nm;s.querySelector('.name').setAttribute('aria-label','Rename '+nm);
+    s.querySelector('.name').textContent=nm;s.querySelector('.name').classList.toggle('long',nm.length>11);s.querySelector('.name').setAttribute('aria-label','Rename '+nm);
     s.querySelector('.score').textContent=v;s.querySelector('.score').setAttribute('aria-label',nm+' score '+v);
     m.disabled=!v||busy;p.disabled=busy;m.setAttribute('aria-label','Take a point from '+nm);p.setAttribute('aria-label','Give a point to '+nm);
     s.querySelectorAll('.foot').forEach((f,i)=>{const on=i<v;f.classList.toggle('on',on);
@@ -307,7 +316,7 @@ function drawCard(){
   if(s.t==='wrong'){const g=el('button','big k','SPIN AGAIN');g.style.margin='12px 0 8px';g.onclick=()=>{snap();G.wrong=true;G.cur=null;spin()};b.append(g)}
   else{
     b.append(el('p','q','WHO FOUND IT FIRST?'));const pk=el('div','pick');
-    [0,1].forEach(t=>{const x=el('button','big');x.style.setProperty('--c',t?'var(--blue)':'var(--red)');x.append(el('span','',G.names[t]),el('small','',s.t==='feet'?'+2 POINTS':'+1 POINT'));x.onclick=()=>award(t);pk.append(x)});
+    [0,1].forEach(t=>{const x=el('button','big'+(G.names[t].length>11?' long':''));x.style.setProperty('--c',t?'var(--blue)':'var(--red)');x.append(el('span','',G.names[t]),el('small','',s.t==='feet'?'+2 POINTS':'+1 POINT'));x.onclick=()=>award(t);pk.append(x)});
     const no=el('button','ghost','NOBODY');no.onclick=()=>award(null);b.append(pk,no)}
   c.inert=false;c.hidden=false;
 }
@@ -403,6 +412,7 @@ document.addEventListener('visibilitychange',awake);document.addEventListener('p
 
 $('logo').innerHTML=pg('50,1 99,50 50,99 1,50','#1b1a1d')+'<g transform="translate(50 50) scale(.8) translate(-61 -50)">'+pg('38,20 62,20 62,50 80,58 86,68 80,78 66,80 46,72 38,60','#f1eef0')+pg('38,20 62,20 62,29 38,29','var(--red)')+pg('71,54 80,58 86,68 80,78 69,79.6','var(--blue)')+pg('38,50 47,56 52,74.4 46,72 38,60','var(--blue)')+'</g>';
 [0,1].forEach(t=>{$('f'+t).innerHTML=`<path class="foot on" d="${FOOT}"/>`;buildTeam(t);drawTrack(t)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{[0,1].forEach(drawTrack);if(!busy)render()},120)});
 drawWheel();setAngle();render();document.fonts.ready.then(fitText);document.fonts.load('700 31px Board').then(fitText);
 if(!G.started)openSetup(false);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
